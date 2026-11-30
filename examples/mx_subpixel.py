@@ -6,27 +6,30 @@ on the same grid: once drawn as a staircase of whole voxels, once with sub-pixel
 where each voxel the surface cuts gets the permittivity averaged over the part of it inside
 the sphere. Both scattered fields are compared with the analytical Mie field.
 
-Size: 3 solves, each 4.10 Mvoxel including boundaries, 0.214 GB of memory (service estimate).
+Size at ppw = 5: 3 solves, each 4.10 Mvoxel including boundaries, 0.214 GB of memory (service estimate).
 """
 
 import numpy as np
 import matplotlib.pyplot as plt
-from scipy.io import loadmat
 
 from wavesimpro import Setup, Sphere, submit
 from wsutils import relative_error, apodise, output_dir
+from wsutils.mie import mie_plane
 
 NAME = "mx_subpixel"  # run name on the service and output folder
 OUTPUT_DIR = output_dir(NAME)
 
 # Parameters, lengths in micrometer (μm)
 wavelength = 1.0
-pixel_size = wavelength / 5
-n = 120  # voxels per axis
+ppw = 5  # points per wavelength
+pixel_size = wavelength / ppw
+domain_size = 24.0  # per axis
+n = 2 * round(domain_size / (2 * pixel_size))  # voxels per axis, even, so a grid plane passes through the sphere centre
 boundary_width = 4.0
 sphere_radius = 6.0
 sphere_index = 1.2  # refractive index; the background is vacuum
 centre = -pixel_size / 2  # sphere centre on every axis; the origin is the domain centre
+i_centre = n // 2 - 1  # voxel whose centre is the sphere centre
 
 # A y-polarized plane wave travelling along +z, launched from the first z plane with its
 # edges tapered; its phase is zero at the sphere centre
@@ -51,10 +54,11 @@ for subpixel in (False, True):
     sphere = Sphere(n=sphere_index, center=(centre,) * 3, radius=sphere_radius, subpixel=subpixel)
     tag = "subpixel on" if subpixel else "subpixel off"
     u = solve(tag, sphere) - u_background
-    scattered[tag] = u[1, n // 2]  # E_y on the y-z plane through the sphere
+    scattered[tag] = u[1, i_centre]  # E_y on the y-z plane through the sphere centre
 
 # Analytical Mie scattered field, E_y on the same plane and grid
-u_ref = np.squeeze(loadmat("examples/wavesim_mat_to_py/matlab_results.mat")["maxwell_mie"])
+u_ref = mie_plane((n, n, n), pixel_size, "x", i_centre, sphere_radius, sphere_index, 1.0, wavelength,
+                  center=(centre,) * 3, polarization="y")[1]
 
 errors = {tag: relative_error(u, u_ref) for tag, u in scattered.items()}
 for tag, re in errors.items():

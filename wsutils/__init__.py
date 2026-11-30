@@ -4,6 +4,7 @@ from . import plotting
 from . import power
 from . import propagation
 from . import gds
+from . import mie
 from . import utilities
 from .create_medium import (
     random_permittivity,
@@ -25,6 +26,7 @@ from .plotting import plot_computed, plot_computed_and_reference, OUTPUT_DIR, ou
 from .power import power_flux, absorbed_power
 from .gds import write_gds, circle
 from .propagation import propagate
+from .mie import mie_coefficients, mie_field, mie_plane
 from .utilities import (
     normalize,
     laplace_kernel_1d,

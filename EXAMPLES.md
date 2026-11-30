@@ -57,13 +57,13 @@ utilities in `wsutils` (sources and media). Good first reads.
 
 Solves compared against analytic theory or saved reference fields (from the original
 MATLAB `wavesim` repository) using `relative_error`. The scripts in
-[`examples/wavesim_mat_to_py/`](examples/wavesim_mat_to_py/) load their reference
-`.mat` files by relative path, so **run them from the repository root**
+[`examples/wavesim_mat_to_py/`](examples/wavesim_mat_to_py/) that use a saved reference
+load it by relative path, so **run them from the repository root**
 (e.g. `python examples/wavesim_mat_to_py/maxwell_mie.py`).
 
 | Example | Solves | Compared against | Size (Mvoxel / GB) |
 |---------|--------|------------------|--------------------|
-| [`wavesim_mat_to_py/maxwell_mie.py`](examples/wavesim_mat_to_py/maxwell_mie.py) | Maxwell 3-D | **Mie scattering** from a dielectric sphere vs analytic Mie theory — the precision benchmark. | 2 solves, each 4.096 / 0.214 |
+| [`wavesim_mat_to_py/maxwell_mie.py`](examples/wavesim_mat_to_py/maxwell_mie.py) | Maxwell 3-D | **Mie scattering** from a dielectric sphere vs analytic Mie theory (`wsutils.mie`, any `ppw`) — the precision benchmark. | 2 solves, each 4.096 / 0.214 (ppw 5) |
 | [`hmhz_1d_analytical.py`](examples/hmhz_1d_analytical.py) | Helmholtz 1-D | 1-D free-space propagation vs the analytic solution. | 0.0028 / 0.0001 |
 | [`wavesim_mat_to_py/helmholtz_1d.py`](examples/wavesim_mat_to_py/helmholtz_1d.py) | Helmholtz 1-D | 1-D propagation through a glass plate vs a MATLAB reference. | 0.0003 / 0.00001 |
 | [`wavesim_mat_to_py/helmholtz_2d_low_contrast.py`](examples/wavesim_mat_to_py/helmholtz_2d_low_contrast.py) | Helmholtz 2-D | A low-contrast medium (fat/water, tissue-like) vs a MATLAB reference. | 0.250 / 0.008 |

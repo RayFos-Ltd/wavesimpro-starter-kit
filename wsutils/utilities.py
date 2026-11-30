@@ -180,7 +180,8 @@ def plot_fields(u, u_ref, re=None, normalize_u=True):
     """Plot the computed field u and the reference field u_ref.
     If u and u_ref are 1D arrays, the real and imaginary parts are plotted separately.
     If u and u_ref are 2D arrays, the absolute values are plotted.
-    If u and u_ref are 3D arrays, the central slice is plotted.
+    If u and u_ref are 3D arrays, the central XY slice (middle of z) is plotted; 4D uses the x-polarization.
+    Images have x horizontal and y pointing up, as in plot_computed_and_reference; axes are in voxels.
     If normalize_u is True, the values are normalized to the same range.
     The relative error is (computed, if needed, and) displayed.
     """
@@ -213,8 +214,8 @@ def plot_fields(u, u_ref, re=None, normalize_u=True):
             u_ref = u_ref[0, ...]
 
         if u.ndim == 3 and u_ref.ndim == 3:
-            u = u[u.shape[0] // 2, ...]
-            u_ref = u_ref[u_ref.shape[0] // 2, ...]
+            u = u[:, :, u.shape[2] // 2]
+            u_ref = u_ref[:, :, u_ref.shape[2] // 2]
 
         u = np.abs(u)
         u_ref = np.abs(u_ref)
@@ -230,15 +231,13 @@ def plot_fields(u, u_ref, re=None, normalize_u=True):
             b = None
 
         plt.figure(figsize=(10, 5))
-        plt.subplot(121)
-        plt.imshow(u_ref, cmap="hot_r", vmin=a, vmax=b)
-        plt.colorbar(fraction=0.046, pad=0.04)
-        plt.title("Reference")
-
-        plt.subplot(122)
-        plt.imshow(u, cmap="hot_r", vmin=a, vmax=b)
-        plt.colorbar(fraction=0.046, pad=0.04)
-        plt.title("Computed")
+        for i, (field, name) in enumerate([(u_ref, "Reference"), (u, "Computed")]):
+            plt.subplot(121 + i)
+            plt.imshow(field.T, origin="lower", cmap="hot_r", vmin=a, vmax=b)
+            plt.colorbar(fraction=0.046, pad=0.04)
+            plt.xlabel("x (voxel)")
+            plt.ylabel("y (voxel)")
+            plt.title(name)
 
         plt.suptitle(f"Relative error (RE) = {re:.2e}")
         plt.tight_layout()

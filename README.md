@@ -32,6 +32,7 @@ It contains **only** what a user of `wavesimpro` needs to get going:
   - `power` — `power_flux`, `absorbed_power`
   - `propagation` — `propagate`: carry a field through a homogeneous medium by its angular spectrum
   - `gds` — `write_gds`, `circle`: write polygons to a GDSII layout file
+  - `mie` — `mie_field`, `mie_plane`, `mie_coefficients`: analytical Mie field of a sphere, at given points or on one grid plane
 - **`examples/`** — runnable scripts that solve the Helmholtz equation and Maxwell's equations
   on the WaveSimPro cloud.
 
@@ -151,7 +152,8 @@ wavesimpro-starter-kit/
 │   ├── utilities.py
 │   ├── power.py
 │   ├── propagation.py
-│   └── gds.py
+│   ├── gds.py
+│   └── mie.py
 └── examples/         # runnable scripts and the layout, mesh and data files they read
 ```
 
