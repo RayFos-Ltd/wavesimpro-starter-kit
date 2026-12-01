@@ -60,7 +60,7 @@ source = create_mode_source(name="TE0", axis="x", plane_index=i_of(-5.0), direct
 # The output pair's two lowest quasi-TE modes are its symmetric (TE0) and antisymmetric (TE1)
 # supermodes; their forward powers add up to the transmission.
 port = ModePort("outputs", axis="x", plane_index=i_of(x_out + 2.5), modes=["TE0", "TE1"],
-                engine_solver="fd")
+                engine_solver="ps_operator")
 
 # Three voxels around mid-core height; voxel i sits at (i + 0.5 - nz/2) * dz
 z_mid = (nz // 2 + 0.5 - nz / 2) * pixel_size[2]

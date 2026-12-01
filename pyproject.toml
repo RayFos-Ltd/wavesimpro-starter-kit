@@ -1,6 +1,6 @@
 [project]
 name = "wavesimpro-starter-kit"
-version = "1.0.0"
+version = "1.0.1"
 description = "Starter kit for the wavesimpro API: runnable examples plus engine-free helper utilities (source/medium construction, plotting)"
 readme = "README.md"
 requires-python = ">=3.11, <4.0"
